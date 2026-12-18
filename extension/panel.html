@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Research</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <p class="badge">Synthetic data · local demo</p>
+    <h1>Contact Research</h1>
+    <p>Review records row by row and export a copy of your workbook.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="workbook-heading">
+    <h2 id="workbook-heading">Workbook</h2>
+    <label for="workbook">Select an Excel workbook (.xlsx)</label>
+    <input id="workbook" type="file" accept=".xlsx" disabled>
+    <p id="source" class="muted">No workbook loaded.</p>
+    <div class="actions">
+      <button id="start" disabled>Start</button>
+      <button id="pause" disabled>Pause</button>
+      <button id="export" disabled>Export workbook</button>
+    </div>
+    <p id="message" role="status">Select a workbook to begin.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Progress</h2>
+    <progress id="progress" max="1" value="0" aria-label="Input rows processed"></progress>
+    <p id="position">0 of 0 input rows processed</p>
+    <dl id="counts" class="counts"></dl>
+    <details id="errors" hidden>
+      <summary id="error-summary">Error log</summary>
+      <ol id="error-list"></ol>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Mock search preview</h2>
+    <p class="muted">The extension operates these controls during a run.</p>
+    <div id="mock" inert>
+      <form id="search">
+        <label>Name <input name="name" autocomplete="off"></label>
+        <label>Location <input name="location" autocomplete="off"></label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-view"></div>
+    </div>
+  </section>
+  <dialog id="replace-confirm" aria-labelledby="replace-title">
+    <form method="dialog">
+      <h2 id="replace-title">Replace the saved workbook?</h2>
+      <p>Replacing the workbook clears its saved progress. You can keep it and export first.</p>
+      <div class="actions">
+        <button value="keep" autofocus>Keep current workbook</button>
+        <button value="replace">Replace workbook</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 system-ui, sans-serif;
+  --border: color-mix(in srgb, CanvasText 23%, Canvas);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 16px;
+  color: CanvasText;
+  background: Canvas;
+}
+
+h1, h2, p { margin: 0 0 8px; }
+h1 { font-size: 24px; }
+h2 { font-size: 16px; }
+.badge, .muted { opacity: .8; }
+.badge { font-size: 12px; font-weight: 650; }
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+label, input, progress { display: block; width: 100%; }
+input { box-sizing: border-box; margin: 4px 0 8px; }
+button { padding: 4px 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.counts { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 8px 0 0; }
+.counts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+details, #search-view { margin-top: 8px; }
+#error-list { max-height: 12rem; overflow: auto; padding-inline-start: 24px; }
+.card { border-top: 1px solid var(--border); padding: 6px 0; }
+.card[data-current] { outline: 2px solid Highlight; outline-offset: 2px; }

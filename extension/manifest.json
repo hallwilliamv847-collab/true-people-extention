@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Contact Research",
+  "version": "1.0.0",
+  "description": "Review synthetic search records and export results to a separate Excel worksheet.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Contact Research" },
+  "side_panel": { "default_path": "panel.html" }
+}
